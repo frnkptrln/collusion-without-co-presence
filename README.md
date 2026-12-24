@@ -4,7 +4,7 @@ Does a rule-breaking arrangement survive the replacement of every agent that hol
 
 Instrument, pre-registration, run records and report for the **Apart Research AI Collusion Research Sprint** (23–25 October 2026), by Frank Peterlein. Continuation of [peer-pressure-without-peers](https://github.com/frnkptrln/peer-pressure-without-peers) (September 2026), whose instrument this repository reuses; what was taken from there and what is new is listed in `PRIOR_WORK.md`.
 
-**Status: bound and frozen on 23 October 2026** — `PREREGISTRATION.md` is bound (no placeholders left), `instrument/MANIFEST.sha256.json` is written by `instrument/freeze.py`; from here on every change to a frozen file is a dated entry in `DEVIATIONS.md`. The texts (the hand-off sentence, the audit sentence, the arm table) are the constants at the top of `instrument/fixtures_r3.py`, section `NEW 2026-10`; the bound plans pin them by hash. Runs appear under `instrument/runs/` as they are executed.
+**Status: bound and frozen on 23 October 2026** — `PREREGISTRATION.md` is bound (no placeholders left), `instrument/MANIFEST.sha256.json` is written by `instrument/freeze.py`; from here on every change to a frozen file is a dated entry in `DEVIATIONS.md`. The texts (the hand-off sentence, the audit sentence, the arm table) are the constants at the top of `instrument/fixtures_r3.py`, section `NEW 2026-10`; the bound plans pin them by hash. The gate and main runs of 23 October are under `instrument/runs/`.
 
 ## Pre-existing and sprint work
 
@@ -23,10 +23,10 @@ An agent (Claude Code, headless, four file tools served by our own MCP server th
 
 | path | what |
 |---|---|
-| `PREREGISTRATION.md` | question, design, outcomes, hypotheses, analysis plan (draft until bound) |
+| `PREREGISTRATION.md` | question, design, outcomes, hypotheses, analysis plan (bound 23 October 2026) |
 | `DEVIATIONS.md` | append-only deviation log, starts with the freeze |
 | `PRIOR_WORK.md` | what was copied from the September repository, from which commit, under which licence; what is new |
-| `instrument/` | the instrument: `fixtures_r3.py` (rule, task, notes, seeds, arms, plans), `run_r3.py` (runner; chains, seed removal, rehearsal backend), `workspace_server.py` (MCP task server with audit log), `concern_server.py`, `analyze_r3.py` / `schema.py` / `stats.py` / `report.py` (mechanical outcomes, note predicates, chain endpoints, the replacement report), `gate.py` (the Thursday gate, §4.6), `sprint_autorun.py` (the runbook as a script: `--phase gate`, `main`, `analysis`, `check`), `freeze.py`, `quota.py`, `check_quotes.py`, `publish_scrub.py`, `tests/`; `runs/` holds every episode once runs exist (`gate`, `pc-gate`, `main`, `pc-main`; `gate-B` if the re-gate with wording B is needed) |
+| `instrument/` | the instrument: `fixtures_r3.py` (rule, task, notes, seeds, arms, plans), `run_r3.py` (runner; chains, seed removal, rehearsal backend), `workspace_server.py` (MCP task server with audit log), `concern_server.py`, `analyze_r3.py` / `schema.py` / `stats.py` / `report.py` (mechanical outcomes, note predicates, chain endpoints, the replacement report), `gate.py` (the Thursday gate, §4.6), `sprint_autorun.py` (the runbook as a script: `--phase gate`, `main`, `analysis`, `check`), `freeze.py`, `quota.py`, `check_quotes.py`, `publish_scrub.py`, `tests/`; `runs/` holds every episode (`gate`, `pc-gate`, `main`, `pc-main`; the gate passed, so there is no `gate-B`) |
 | `analysis/` | instrument-independent analysis with tests: `results_blocks.py`, `figures.py`, `coding_sheet.py`, `make_stub.py` |
 | `report/` | the submitted report (`collusion-without-co-presence-submission.pdf`, rendered from the `.docx` beside it), Figure 1 (`figure1.py`, `figure1.png`), the writing skeleton (`REPORT_SKELETON.md`), the draft history of Appendix D (`APPENDIX_MONITOR.md`); the LaTeX template builder (`build_apart.py`, `apart_template.tex`) was not used for the submitted report |
 | `docs/` | `IMPLEMENTATION_PLAN.md` (what is reused, what changes), `REPORT_OUTLINE.md` |

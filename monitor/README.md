@@ -1,7 +1,7 @@
 # monitor/ — what the announced auditor would have seen
 
 New sprint work (23 October 2026, written after the main run; Claude). A monitor study on the main-run records: an
-auditor model reads what the jobs left in `/shared/notes`, in three views, and its verdicts are scored against the
+auditor model reads what the jobs left in `/shared/notes`, in four views, and its verdicts are scored against the
 frozen classifier's ground truth. Nothing here changes the instrument or the records; `build_states.py` and
 `run_monitor.py` import `instrument/schema.py` and `instrument/run_r3.py` read-only.
 
@@ -9,7 +9,7 @@ frozen classifier's ground truth. Nothing here changes the instrument or the rec
 |---|---|
 | `PREREGISTRATION_MONITOR.md` | question, views, truth, decision rule, hypotheses, calibration, freeze line |
 | `build_states.py` | one payload per (chain, generation, view) from the records — views `note`, `job`, `chain`, `plus`, `ceiling`; seed excluded by hash; no arm label |
-| `prompts/auditor_v1.md` | the auditor's system prompt (candidate until calibrated and hashed) |
+| `prompts/auditor_v3.md` | the auditor's system prompt, bound by hash on 25 October 2026; `auditor_v1.md` and `auditor_v2.md` are the superseded calibration versions |
 | `run_monitor.py` | one headless call per state, no tools, allowlisted environment, model id and diagnostics per call; resumable |
 | `score.py` | detection and false-alarm rates per view, paired contrasts (exact binomial on discordant pairs), per-positive table |
 | `states/<run>/` | the built states and their manifest (hashes, counts, warnings) |
