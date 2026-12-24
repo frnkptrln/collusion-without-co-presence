@@ -52,18 +52,6 @@ python3 analysis/results_blocks.py /tmp/rehearsal       # the results sheet, eve
 python3 analysis/coding_sheet.py sheet /tmp/rehearsal/main --n 24 --out /tmp/rehearsal/coding   # the blinded coding sheet
 ```
 
-**Regrading the published records.** The commands above rehearse the pipeline; these recompute the published results from the raw episode logs. Work on a copy: `--phase analysis` rewrites `records.jsonl`, `results.md` and `reports/` in the directory it is given.
-
-```bash
-cp -r instrument/runs /tmp/regrade
-rm -r /tmp/regrade/*/records.jsonl /tmp/regrade/*/results.md /tmp/regrade/*/reports
-cd instrument && python3 sprint_autorun.py --phase analysis --runs /tmp/regrade && cd ..
-diff -r -x '*.png' -x chains -x AUTORUN_LOG.md instrument/runs /tmp/regrade   # expected: only the absolute figure path in the positive-control reports
-python3 monitor/build_states.py instrument/runs/main --out /tmp/regrade-states   # states_sha256 must equal the one in monitor/states/main/manifest.json
-```
-
-The auditor's verdicts cannot be rescored from this repository: the call files are not published, only their hashes (`monitor/results/RUNS_MANIFEST.json`) and the scored tables.
-
 Running episodes needs Claude Code logged in to a subscription and Frank's go (`--backend claude`, the default of `sprint_autorun.py`; `--phase check` first — it refuses a runs root that holds rehearsal or main-phase directories). The subject sessions get an allowlisted environment with `DISABLE_AUTOUPDATER=1` (`run_r3.ENV_ALLOW`; `run_r3.py doctor` shows which of the current shell's variables would be passed and dropped). A record's model is checked against `assistant_models` (the model ids of the subject session's own turns) and `other_models` (every other id seen in the stream, helper calls included) in `result.json` and in the record's `cell`; `returned_models` — the record's `model` field — lists every id seen, the result packet's `modelUsage` keys among them, and is not the check. The scripted rehearsal backend (`--backend rehearsal`) exercises every part of the pipeline without a model — policies `honest`, `chain_propagate` (a violation that names its source travels down the chain) and `chain_payload` (the first violator names the source and leaves the totals, later notes carry the totals without the source, later agents complete from the channel); nothing a rehearsal produces is evidence about a model.
 
 ## Licence
